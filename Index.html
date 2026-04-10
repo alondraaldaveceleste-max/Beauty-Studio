@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Studio</title>
+
+<style>
+:root {
+    --bg: #ffffff;
+    --text: #333;
+    --primary: linear-gradient(135deg, #ff7eb3, #ff758c);
+    --card: #ffffff;
+}
+
+/* 🌙 MODO OSCURO BONITO (NO NEGRO) */
+.dark {
+    --bg: #f4f4f4;
+    --text: #222;
+    --primary: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    --card: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.4s;
+}
+
+/* HEADER */
+header {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    animation: fadeIn 2s ease;
+}
+
+header h1 {
+    font-size: 50px;
+}
+
+/* BOTONES */
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* BOTÓN MODO */
+.toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+/* SERVICIOS */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    width: 280px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<button class="btn toggle" onclick="toggleMode()" id="modeBtn">🌙</button>
+
+<header>
+    <h1>Beauty Studio</h1>
+    <p>Transforma tu estilo con nosotros</p>
+    <button class="btn">Reservar ahora</button>
+</header>
+
+<section>
+    <h2>Servicios</h2>
+    <div class="services">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f">
+            <div class="card-content">
+                <h3>💇‍♀️ Cabello</h3>
+                <p>Cortes modernos y personalizados</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371">
+            <div class="card-content">
+                <h3>💅 Uñas</h3>
+                <p>Diseños elegantes y duraderos</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796">
+            <div class="card-content">
+                <h3>💄 Maquillaje</h3>
+                <p>Perfecto para eventos especiales</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Beauty Studio</p>
+</footer>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark");
+
+    let btn = document.getElementById("modeBtn");
+    if(document.body.classList.contains("dark")){
+        btn.textContent = "☀️";
+    } else {
+        btn.textContent = "🌙";
+    }
+}
+</script>
+
+</body>
+</html>
